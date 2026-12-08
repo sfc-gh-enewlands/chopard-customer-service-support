@@ -1,0 +1,10 @@
+/* After Sales Services (SR) switch: small pill switch, ink when on */
+.sr-toggle { position: relative; display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); cursor: pointer; user-select: none; white-space: nowrap; }
+.sr-toggle input { position: absolute; opacity: 0; pointer-events: none; }
+.sr-toggle-track { position: relative; flex: none; width: 28px; height: 16px; border-radius: 999px; background: var(--line-strong); transition: background 0.15s; }
+.sr-toggle-track span { position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); transition: transform 0.15s; }
+.sr-toggle.is-on { color: var(--ink); }
+.sr-toggle.is-on .sr-toggle-track { background: var(--ink); }
+.sr-toggle.is-on .sr-toggle-track span { transform: translateX(12px); }
+.sr-toggle input:focus-visible + .sr-toggle-track { outline: 2px solid var(--ink); outline-offset: 2px; }
+.sr-toggle small { font-size: 11px; color: var(--text-subtle); }

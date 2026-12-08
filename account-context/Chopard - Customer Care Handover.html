@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="snowflake-source" content="cortex-agent-authored" />
+  <title>Chopard — Customer Care Use Case Handover</title>
+  <script type="application/json" id="snowflake-report-metadata">
+  {
+    "generated": "2026-11-30",
+    "intent": "Brief handover of the Chopard customer care AI use case and its run-up (excludes the FTA use case)",
+    "dataSources": [
+      { "type": "file", "path": "~/Obsidian/Notes/Clients/Chopard/Chopard - Log.md" },
+      { "type": "file", "path": "~/Obsidian/Notes/Clients/Chopard/_Chopard.md" },
+      { "type": "file", "path": "~/Obsidian/sherpa/projects/chopard/status.md" },
+      { "type": "file", "path": "~/Obsidian/sherpa/tasks/chopard_tasks.md" }
+    ],
+    "sections": [
+      { "id": "summary", "title": "Summary", "producerNotes": "Synthesised from log entries 2026-07-15 to 2026-10-27." },
+      { "id": "context", "title": "Account context", "producerNotes": "From _Chopard.md and status.md." },
+      { "id": "people", "title": "Who's who", "producerNotes": "Roles only where stated in notes; unknown roles marked." },
+      { "id": "problem", "title": "The problem and the goals", "producerNotes": "From 2026-07-16 customer care workshop. Agreed approach / roadmap (template prefill first, then expand categories, then internal chatbot) provided directly by the user on 2026-11-30; not in the log." },
+      { "id": "timeline", "title": "Run-up timeline", "producerNotes": "One entry per customer-care log entry." },
+      { "id": "facts", "title": "Key facts learned in discovery", "producerNotes": "From 2026-09-07 and 2026-09-14 sessions." },
+      { "id": "status", "title": "Where it stands", "producerNotes": "From status.md (updated 2026-11-12) and 2026-10-27 log." },
+      { "id": "open", "title": "Open actions and questions", "producerNotes": "Open items from chopard_tasks.md and ACTION markers in the log." }
+    ]
+  }
+  </script>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      font-family: -apple-system, system-ui, sans-serif;
+      max-width: 880px; width: 100%; box-sizing: border-box;
+      margin: 0 auto; padding: clamp(16px, 4vw, 28px);
+      line-height: 1.5;
+      color: light-dark(#1f2937, #e5e7eb);
+      background: light-dark(#ffffff, #111827);
+    }
+    h1, h2, h3 { color: light-dark(#0f172a, #f1f5f9); }
+    h1 { margin-bottom: 4px; }
+    h2 { margin-top: 32px; border-bottom: 1px solid light-dark(#e5e7eb, #374151); padding-bottom: 4px; }
+    .sub { color: light-dark(#6b7280, #9ca3af); margin-top: 0; }
+    .callout {
+      border-left: 4px solid #29b5e8; padding: 10px 14px; margin: 16px 0;
+      background: light-dark(#f0f9ff, #0c2a3a); border-radius: 4px;
+    }
+    .table-wrap { overflow-x: auto; margin: 12px 0; }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; }
+    th, td { border: 1px solid light-dark(#d1d5db, #374151); padding: 6px 10px; text-align: left; vertical-align: top; }
+    th { background: light-dark(#f3f4f6, #1f2937); font-weight: 600; }
+    .tl { list-style: none; padding-left: 0; }
+    .tl li { border-left: 2px solid light-dark(#d1d5db, #374151); padding: 0 0 14px 16px; position: relative; }
+    .tl li::before {
+      content: ""; position: absolute; left: -6px; top: 6px; width: 10px; height: 10px;
+      border-radius: 50%; background: #29b5e8;
+    }
+    .date { font-weight: 600; }
+    .who { color: light-dark(#6b7280, #9ca3af); font-size: 13px; }
+    .tag { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px;
+      background: light-dark(#fef3c7, #3b2f0a); color: light-dark(#92400e, #fcd34d); }
+    footer { margin-top: 40px; font-size: 12px; color: light-dark(#6b7280, #9ca3af); }
+  </style>
+</head>
+<body>
+
+  <h1>Chopard — Customer Care AI Use Case</h1>
+  <p class="sub">Handover brief · prepared 30 Nov 2026 · covers the run-up from Jul to Oct 2026 · the FTA use case is excluded</p>
+
+  <h2 id="summary">Summary</h2>
+  <div class="callout">
+    Chopard wants AI support for its global customer care. Most cases are handled by a very small
+    Geneva team (Sandrine, Stanislas). They struggle to meet the &lt;48h response target, especially for
+    Middle East markets. After a vision workshop in July and two discovery sessions in September, the
+    agreed first step is not a chatbot. It is a <strong>small tool that prefills Sandrine's email templates</strong> from the
+    information available, which she then checks quickly and sends. The first PoC targets <strong>Product Information
+    (about 4,000 cases)</strong> because the volume is high and the questions are fairly standard. A price list is
+    available as a knowledge source. The main open dependency is getting Salesforce data into Snowflake.
+  </div>
+
+  <h2 id="context">Account context</h2>
+  <ul>
+    <li>Luxury watch and jewellery maker, HQ in Geneva. Active T&amp;M SA engagement (<code>Chopard-648322_T_M</code>).</li>
+    <li>The customer care use case grew out of trust built on the first AI use case (FTA extraction). It is a separate workstream.</li>
+    <li><strong>Team enablement is a stated goal</strong> of the IT Director (Sylvie): the Chopard team should be upskilled, not just handed a solution.</li>
+    <li>Platform: one Snowflake account (DEV/TEST/UAT/PROD) with medallion BRZ/SLV/GLD schemas, Azure AD SSO and PowerBI on direct query.</li>
+    <li>Chopard said "all customer information should be available in Snowflake soon-ish" (16 Jul).</li>
+  </ul>
+
+  <h2 id="people">Who's who</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Person</th><th>Side</th><th>Role in this use case</th></tr></thead>
+      <tbody>
+        <tr><td>Anne-Elise Blanchet</td><td>Chopard</td><td>Global Head of E-commerce. Business sponsor of customer care.</td></tr>
+        <tr><td>Sandrine Kvicinsky</td><td>Chopard</td><td>Geneva customer care with 25 years at Chopard. Handles about 4k cases a year. Key end user and domain expert.</td></tr>
+        <tr><td>Stanislas Rautureau</td><td>Chopard</td><td>Geneva. Spends much of the day on the phone (high-value sales, after-sales, product safety, privacy).</td></tr>
+        <tr><td>Thomas Lainé</td><td>Chopard</td><td>Analysed top questions per category and routing to Geneva. Part of the PoC planning.</td></tr>
+        <tr><td>Sylvie Quandalle</td><td>Chopard</td><td>IT Director. Executive stakeholder and driver of team enablement.</td></tr>
+        <tr><td>Thibauld Parra D'Andert</td><td>Chopard</td><td>Data Platform &amp; Integration lead. Relevant for the Salesforce → Snowflake integration.</td></tr>
+        <tr><td>Manon Charvet</td><td>Chopard</td><td>Internal Data Engineer who wants to upskill on AI. Part of the PoC planning.</td></tr>
+        <tr><td>Clement Aubertin</td><td>Chopard</td><td>Joined the 14 Sep data-model session. Alejandro needs to meet him. <em>Role not captured in notes.</em></td></tr>
+        <tr><td>Mathilde Argaud</td><td>Chopard</td><td>Attended 16 Jul and 7 Sep. <em>Role not captured in notes.</em></td></tr>
+        <tr><td>Alejandro Bonell</td><td>Visium (partner)</td><td>Data Engineer and main technical counterpart. Likely PoC builder.</td></tr>
+        <tr><td>Samuel Ganem</td><td>Snowflake</td><td>AE. Presented the vision at the 16 Jul workshop.</td></tr>
+        <tr><td>Gael Charriere</td><td>Snowflake</td><td>SE.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="problem">The problem and the goals</h2>
+  <h3>Pain points</h3>
+  <ul>
+    <li>Case handling is entirely manual. Requests come in through the website and are worked in Salesforce, and updates have to be pushed back to Salesforce by hand.</li>
+    <li>Geneva acts as the catch-all for every market without a local team, so it gets the most varied questions in many languages.</li>
+    <li>Meeting the <strong>&lt;48h response time</strong> is very hard, especially for Middle East countries.</li>
+    <li>Web forms are often incomplete or filed under the wrong queue or topic, so Sandrine has to triage them.</li>
+    <li>The "Other" category goes unanswered for lack of time. Standard replies could cover it.</li>
+    <li>Product Information cases are slow because of case load. After-sales is the hardest area because it needs other teams to answer.</li>
+  </ul>
+  <h3>Desired benefits (from the 16 Jul workshop)</h3>
+  <ul>
+    <li>Absorb a large share of incoming enquiries so the team has less to handle and clients get faster replies</li>
+    <li>Better first-contact resolution, which matters a lot in luxury</li>
+    <li>Less dependence on internal subject-matter experts and lower risk of outdated or incorrect answers</li>
+    <li>Better use of existing knowledge and documentation</li>
+    <li>Possible upsell or cross-sell through the same channel later</li>
+  </ul>
+  <h3>Solution options discussed (16 Jul)</h3>
+  <ul>
+    <li>An agent that analyses incoming cases and prepares responses</li>
+    <li>An internal assistant or chatbot for Sandrine and Stanislas</li>
+    <li>A first-line client-facing agent for standard topics, with frictionless escalation to a human</li>
+    <li>A direct client chatbot, with a possible upsell channel later</li>
+  </ul>
+  <h3>Agreed approach and likely roadmap</h3>
+  <ol>
+    <li><strong>Email template prefill: Product Information.</strong> The tool fills in Sandrine's existing answer templates from the case and the available knowledge (price list, documentation). Sandrine reviews, adjusts and sends. This is not a chatbot. Product Information comes first because of its volume and fairly standard questions. <span class="tag">first PoC</span></li>
+    <li><strong>Expand the template prefill</strong> to other case categories. <span class="tag">most likely next step</span></li>
+    <li><strong>A more flexible internal chatbot</strong> that Sandrine can query. This could come before step 2, but the order above is more likely.</li>
+    <li>Client-facing options (first-line agent or chatbot) stay longer-term ideas only.</li>
+  </ol>
+
+  <h2 id="timeline">Run-up timeline</h2>
+  <ul class="tl">
+    <li><span class="date">15 Jul 2026 · Account team prep</span> <span class="who">Samuel, Gael</span><br>
+      An AI customer care assistant was first raised. Chopard wants to combine its knowledge base with customer care. Today the process is manual on Salesforce, and this has higher priority for them. Agreed format for the workshop: Samuel presents the vision first, then we ask questions.</li>
+    <li><span class="date">16 Jul 2026 · Customer care workshop</span> <span class="who">Sylvie, Anne-Elise, Stanislas, Sandrine, Thomas, Mathilde, Alejandro, Samuel, Gael</span><br>
+      Vision presented. Use case, volumes (~4k cases/yr for Sandrine), routing by country and subject, systems (Salesforce + Genesys) and benefits discussed. Actions: send examples to Anne-Elise, define a step-by-step approach that starts with low-hanging fruit, and follow up after 25 Aug.</li>
+    <li><span class="date">7 Sep 2026 · Restart and next steps</span> <span class="who">Sylvie, Thibauld, Alejandro, Mathilde</span><br>
+      Steps agreed: identify data sources, integrate Salesforce with Snowflake, build the knowledge base, and use case history to find the main topics. Salesforce holds about 400k cases. All channels (web form, boutique visits) are logged in Salesforce. Actions: check what internal documentation exists, and find a quick way to ingest Salesforce data (is there a connector?).</li>
+    <li><span class="date">14 Sep 2026 · Discovery with Sandrine</span> <span class="who">Thibauld, Sandrine, Thomas, Clement, Alejandro</span><br>
+      Detailed walkthrough of how Sandrine works: markets covered from Geneva, templates, FAQ, picture repository, case statuses and the Salesforce data model. The front-end question (Agent/CoWork vs Streamlit/custom) was raised.</li>
+    <li><span class="date">22 Oct 2026 · Prioritisation</span> <span class="who">Sandrine, Alejandro, Thomas, Anne-Elise, Manon, Sylvie</span><br>
+      Thomas presented his analysis of top questions per category and of routing to Geneva. Product Information was identified as a slow, high-volume area. After-sales was flagged as the hardest because it depends on other teams. Action: meet Alejandro, who also needs to meet Clement.</li>
+    <li><span class="date">27 Oct 2026 · Customer care plan</span> <span class="who">Alejandro, Manon, Thomas</span><br>
+      <strong>PoC scope: email template prefill for about 4,000 Product Information cases</strong>, with a price list available as a knowledge source. This is the last entry in the log.</li>
+  </ul>
+
+  <h2 id="facts">Key facts learned in discovery</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Area</th><th>What we know</th></tr></thead>
+      <tbody>
+        <tr><td>Volume</td><td>About 400k cases in Salesforce in total. Sandrine handles about 4k a year. Product Information accounts for about 4k cases (the PoC set).</td></tr>
+        <tr><td>Channels</td><td>Mostly web form and email. Boutique visits also create cases. <strong>Phone calls are not logged in Salesforce.</strong></td></tr>
+        <tr><td>Geneva coverage</td><td>All Russian-speaking markets, India, Pakistan, South Africa, Nigeria, all of North Africa, the Middle East, and others. Basically every market served from Geneva without a local team.</td></tr>
+        <tr><td>Knowledge sources</td><td>Sandrine's answer templates (in use since 2019, with the same wording as the website FAQ), a picture repository, the website, a price list, and internal documentation (still to be inventoried). Salesforce stores templates as metadata.</td></tr>
+        <tr><td>Salesforce data model</td><td>98 fields and relationships. Key objects are Case, Comments, Emails and Templates. Still to add: Project, Account/Client, Opportunity, Orders (with order lines and shipping) and Belongings.</td></tr>
+        <tr><td>Case workflow</td><td>Statuses are New, Pending Customer and Pending Internally. One person can have several open cases, which Sandrine checks by hand.</td></tr>
+        <tr><td>Systems</td><td>Salesforce (cases) and Genesys (noted as "Genesis" in the log).</td></tr>
+        <tr><td>Consumption</td><td>Undecided: Agent / CoWork vs Streamlit / custom front end.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="status">Where it stands</h2>
+  <p>Phase: moving from <strong>discovery to PoC planning</strong>. Health: green. As of the 12 Nov status there are no log entries after 27 Oct.</p>
+  <p><strong>Main blocker:</strong> the route for getting Salesforce data into Snowflake has not been confirmed.</p>
+
+  <h2 id="open">Open actions and questions</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Action / question</th><th>Origin</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Confirm the Salesforce → Snowflake ingestion route (native connector or otherwise)</td><td>7 Sep</td><td>Blocks the PoC. Involve Thibauld.</td></tr>
+        <tr><td>Inventory the available internal documentation</td><td>7 Sep</td><td>Feeds the knowledge base</td></tr>
+        <tr><td>Scope the template-prefill PoC on about 4k Product Information cases and define success criteria (e.g. how much Sandrine edits drafts, time saved per case)</td><td>27 Oct</td><td>Price list available. Map the templates to the Product Information sub-topics.</td></tr>
+        <tr><td>Alejandro to meet Clement</td><td>22 Oct</td><td>Purpose not recorded</td></tr>
+        <tr><td>Decide how Sandrine will use the prefill tool (Streamlit/custom front end, CoWork/Agent, or writing back into Salesforce)</td><td>14 Sep</td><td>It has to fit how Sandrine already works in Salesforce</td></tr>
+        <tr><td>Decide whether to link Salesforce data to other systems (orders, belongings, etc.)</td><td>14 Sep</td><td></td></tr>
+        <tr><td>Send Anne-Elise examples of agentic customer-care solutions</td><td>16 Jul</td><td>Still open in the task list</td></tr>
+        <tr><td>Write down the step-by-step approach (start with low-hanging fruit and team assist)</td><td>16 Jul</td><td>The approach is now defined (prefill → expand categories → internal chatbot) but not yet written up for the client. Still open in the task list.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Recommendations for the incoming owner:</strong> keep the first PoC deliberately small: template prefill with Sandrine reviewing every draft, not a chatbot. Grow it category by category before moving to a flexible internal chatbot. Involve Manon hands-on to support the enablement goal. Treat after-sales as out of scope, because it depends on other teams.</p>
+
+  <footer>Source: Obsidian notes (Chopard log, client overview, Sherpa project status and tasks). Roles marked "not captured" were not in the notes.</footer>
+
+</body>
+</html>

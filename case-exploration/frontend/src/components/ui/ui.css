@@ -1,0 +1,237 @@
+.ui-eyebrow {
+  margin-bottom: 8px;
+  font-family: var(--font-caps);
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.ui-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 18px;
+}
+
+.ui-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--text);
+  background: var(--paper);
+  white-space: nowrap;
+}
+
+.ui-chip.is-gold { border-color: var(--gold); color: #8a6a14; background: var(--gold-soft); }
+.ui-chip.is-ok { border-color: #b7d9c0; color: var(--success); }
+.ui-chip.is-warn { border-color: #ecd6a0; color: #8a6a14; }
+.ui-chip.is-demand { border-color: var(--line-strong); }
+.ui-chip.is-operational { border-color: var(--ink); color: var(--ink); }
+.ui-chip.is-data { border-color: var(--gold); color: #8a6a14; }
+
+.ui-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 20px;
+  font-size: 12px;
+}
+
+.ui-toc a {
+  color: var(--text-muted);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.ui-toc a:hover {
+  color: var(--ink);
+  border-bottom-color: var(--gold);
+}
+
+.ui-section {
+  padding: 36px 0 28px;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 16px;
+}
+
+.ui-h2 {
+  margin: 0 0 12px;
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.ui-intro {
+  max-width: 820px;
+  margin-bottom: 20px;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.ui-grid-2,
+.ui-grid-3 {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.ui-grid-2 { grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
+.ui-grid-3 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+
+.ui-card {
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.ui-card.is-wide { margin-bottom: 16px; }
+
+.ui-card-title {
+  margin-bottom: 12px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.ui-card-note {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.ui-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+
+.ui-stat {
+  padding: 16px 18px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.ui-stat-value {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.ui-stat-label {
+  margin-top: 6px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.ui-stat-sub {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--text-subtle);
+}
+
+.ui-prose {
+  max-width: 860px;
+  margin-bottom: 20px;
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+.ui-prose h3 {
+  margin: 22px 0 6px;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.ui-prose code,
+.ui-card code,
+.ui-intro code,
+.ui-table code {
+  font-size: 12px;
+  padding: 1px 4px;
+  background: var(--surface);
+}
+
+.ui-source {
+  margin-top: 18px;
+  padding-left: 12px;
+  border-left: 2px solid var(--gold);
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+/* Bars */
+.ui-bars { display: grid; gap: 7px; }
+
+.ui-bar-row {
+  display: grid;
+  grid-template-columns: minmax(110px, 42%) 1fr 52px;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+}
+
+.ui-bar-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ui-bar-track { height: 8px; background: var(--surface); }
+.ui-bar-fill { display: block; height: 100%; background: var(--ink); }
+.ui-bar-fill.is-gold { background: var(--gold); }
+.ui-bar-value { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-muted); }
+
+/* Heatmap */
+.ui-heat { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.ui-heat th { padding: 8px; font-weight: 400; color: var(--text-muted); text-align: left; }
+.ui-heat thead th { text-align: center; }
+.ui-heat td { padding: 10px 8px; text-align: center; border: 2px solid var(--paper); font-variant-numeric: tabular-nums; }
+.ui-heat td.is-empty { background: repeating-linear-gradient(135deg, var(--paper) 0 4px, var(--surface) 4px 6px); }
+
+/* Tables */
+.ui-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.ui-table th { padding: 8px 10px; border-bottom: 1px solid var(--ink); font-weight: 400; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; text-align: left; color: var(--ink); }
+.ui-table td { padding: 8px 10px; border-bottom: 1px solid var(--surface); vertical-align: top; }
+.ui-table.compact td { padding: 5px 8px; }
+.ui-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ui-table .muted { color: var(--text-muted); }
+
+.ui-dot { display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; }
+.ui-dot.ok { background: var(--success); }
+.ui-dot.fail { background: #c0392b; }
+
+
+/* Metric formula: inline, but set apart from prose */
+.ui-formula {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 6px;
+  margin: 0 2px;
+  padding: 1px 7px 2px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--surface);
+  vertical-align: baseline;
+  line-height: 1.5;
+}
+.ui-formula.is-block { display: flex; width: fit-content; margin: 0 0 6px; }
+.ui-formula-term { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 0.88em; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
+.ui-formula-op { font-size: 0.82em; font-style: italic; color: var(--text-muted); }
+.ui-formula-src { margin-left: 2px; padding: 0 5px; border-left: 1px solid var(--line-strong); font-size: 0.72em; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }

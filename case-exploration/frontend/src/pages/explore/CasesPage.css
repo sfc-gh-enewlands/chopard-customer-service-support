@@ -1,0 +1,61 @@
+/* Cases received by Salesforce Type: same language as Time to Resolution (ink rules, serif figures, caps labels). */
+
+/* Date range bar: sits between the header and the figures, controls the whole page */
+.cs-filter { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: -8px 0 24px; padding: 10px 0; border-bottom: 1px solid var(--line); background: var(--bg, #fff); }
+.cs-filter-label { margin-right: 10px; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); }
+.cs-filter button { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); font: inherit; font-size: 12.5px; color: var(--text); cursor: pointer; }
+.cs-filter button:hover:not(:disabled) { border-color: var(--ink); }
+.cs-filter button.is-on { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.cs-filter-dates { display: inline-flex; gap: 12px; margin-left: 16px; padding-left: 16px; border-left: 1px solid var(--line); }
+.cs-filter-dates label { display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
+.cs-filter-dates input { padding: 5px 8px; border: 1px solid var(--line); background: var(--paper); font: inherit; font-size: 12.5px; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.cs-filter-dates input:focus { border-color: var(--ink); outline: 0; }
+
+.cs-body { transition: opacity 0.15s; }
+.cs-body.is-loading { opacity: 0.5; }
+
+.cs-lead { width: fit-content; max-width: 100%; margin-bottom: 36px; }
+.cs-kpis { display: grid; grid-template-columns: repeat(5, auto); justify-content: start; padding: 16px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
+.cs-kpis > div { padding: 0 28px 0 0; }
+.cs-kpis > div + div { padding-left: 28px; border-left: 1px solid var(--line); }
+.cs-kpi-value { display: block; font-family: var(--font-serif); font-size: 30px; line-height: 1.1; color: var(--ink); }
+.cs-kpi-value small { font-family: var(--font-sans); font-size: 12px; color: var(--text-muted); }
+.cs-kpi-label { display: block; margin-top: 6px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+
+.cs-section { margin-bottom: 40px; }
+.cs-h2 { margin: 6px 0 16px; font-family: var(--font-serif); font-size: 24px; font-weight: 400; color: var(--ink); }
+.cs-caption { margin: 8px 0 0; max-width: 900px; font-size: 11.5px; line-height: 1.5; color: var(--text-muted); }
+
+/* Split by type */
+.cs-split { width: 100%; max-width: 980px; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.cs-split th, .cs-split td { padding: 6px 10px; border-bottom: 1px solid var(--surface); text-align: right; white-space: nowrap; }
+.cs-split thead th { border-bottom: 1px solid var(--ink); font-size: 10.5px; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.cs-split thead th:first-child, .cs-split tbody th { text-align: left; }
+.cs-split tbody th { font-weight: 400; color: var(--ink); }
+.cs-split tbody th i { display: inline-block; width: 8px; height: 8px; margin-right: 8px; vertical-align: 1px; }
+.cs-split .is-bar { width: 55%; text-align: left; }
+.cs-bar-cell { display: grid; grid-template-columns: 1fr 72px; align-items: center; gap: 10px; }
+.cs-bar-cell span:last-child { text-align: right; }
+.cs-bar { display: block; height: 8px; background: var(--surface); }
+.cs-bar i { display: block; height: 100%; }
+
+/* zero intrinsic width: the headline row alone sets the width, the chart fills it */
+.cs-weekly { width: 0; min-width: 100%; padding-top: 14px; }
+.cs-weekly-label { margin-bottom: 6px; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); }
+.cs-chart { width: 100%; }
+.cs-chart .cs-caption { font-size: 11px; }
+.cs-legend { display: flex; flex-wrap: wrap; gap: 3px 14px; margin: 6px 0 0; padding: 0; list-style: none; font-size: 11.5px; color: var(--text); }
+.cs-legend li { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; }
+.cs-legend i { width: 9px; height: 9px; box-shadow: inset 0 0 0 1px rgba(1, 3, 7, 0.08); }
+
+.cs-empty { padding: 28px; border: 1px dashed var(--line-strong); background: var(--surface); text-align: center; font-size: 13px; color: var(--text-muted); }
+.cs-error { padding: 14px 16px; border: 1px solid #c99a92; background: #f6ebe9; font-size: 13px; color: #9b4a3f; }
+.cs-loading { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted); }
+.cs-spin { animation: cs-spin 1s linear infinite; }
+@keyframes cs-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 1200px) {
+  .cs-kpis { grid-template-columns: repeat(3, auto); row-gap: 16px; }
+  .cs-kpis > div:nth-child(4) { padding-left: 0; border-left: 0; }
+  .cs-filter-dates { margin-left: 0; padding-left: 0; border-left: 0; }
+}

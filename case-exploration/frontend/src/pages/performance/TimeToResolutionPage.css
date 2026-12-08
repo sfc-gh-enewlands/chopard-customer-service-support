@@ -1,0 +1,73 @@
+/* Time to Resolution by Salesforce Type: same language as the other Explorer pages. */
+.ttr-formula { margin-top: 14px; font-size: 13px; line-height: 1.6; color: var(--text); }
+
+.ttr-kpis { display: grid; grid-template-columns: repeat(5, auto); justify-content: start; margin-bottom: 32px; padding: 16px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
+.ttr-kpis > div { padding: 0 28px 0 0; }
+.ttr-kpis > div + div { padding-left: 28px; border-left: 1px solid var(--line); }
+.ttr-kpi-value { display: block; font-family: var(--font-serif); font-size: 30px; line-height: 1.1; color: var(--ink); }
+.ttr-kpi-value small { font-family: var(--font-sans); font-size: 12px; color: var(--text-muted); }
+.ttr-kpi-label { display: block; margin-top: 6px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.ttr-kpis .is-lead .ttr-kpi-value { color: #9b4a3f; }
+
+.ttr-section { margin-bottom: 40px; }
+.ttr-h2 { margin: 6px 0 16px; font-family: var(--font-serif); font-size: 24px; font-weight: 400; color: var(--ink); }
+.ttr-caption { margin: 8px 0 0; max-width: 900px; font-size: 11.5px; line-height: 1.5; color: var(--text-muted); }
+
+/* Split-by bar: sits between the header and the figures, controls the whole page */
+.ttr-split { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 4px; margin: -8px 0 24px; padding: 10px 0; border-bottom: 1px solid var(--line); background: var(--bg, #fff); }
+.ttr-split > span { margin-right: 10px; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); }
+.ttr-split button { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); font: inherit; font-size: 12.5px; color: var(--text); cursor: pointer; }
+.ttr-split button:hover { border-color: var(--ink); }
+.ttr-split button.is-on { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.ttr-split-tabs { display: inline-flex; gap: 4px; }
+.ttr-split .sr-toggle { margin-left: auto; }
+
+/* Quad chart */
+.ttr-quad { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 8px 28px; padding: 18px 20px; border: 1px solid var(--ink); background: var(--paper); }
+.ttr-quad .ttr-caption { grid-column: 1 / -1; }
+.ttr-quad-chart { position: relative; }
+.ttr-quad-tag { position: absolute; z-index: 1; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-subtle); pointer-events: none; }
+.ttr-quad-tag.is-tl { top: 10px; left: 84px; }
+.ttr-quad-tag.is-tr { top: 10px; right: 32px; }
+.ttr-quad-tag.is-bl { bottom: 62px; left: 84px; }
+.ttr-quad-tag.is-br { bottom: 62px; right: 32px; }
+.ttr-quad-legend { display: grid; align-content: center; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.ttr-quad-legend li { display: grid; grid-template-columns: 10px 1fr; gap: 2px 8px; font-size: 12px; }
+.ttr-quad-legend i { grid-row: span 3; width: 10px; height: 10px; margin-top: 3px; border-radius: 50%; }
+.ttr-quad-legend b { font-weight: 500; color: var(--ink); }
+.ttr-quad-legend span { color: var(--text-muted); line-height: 1.4; }
+.ttr-quad-legend em { font-style: normal; font-variant-numeric: tabular-nums; color: var(--text); }
+.ttr-tip { display: grid; gap: 2px; padding: 8px 10px; border: 1px solid #d7d8d9; background: var(--paper); font-size: 12px; color: var(--text); }
+.ttr-tip b { font-weight: 500; color: var(--ink); }
+
+/* Ranking */
+.ttr-rank { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.ttr-rank th, .ttr-rank td { padding: 7px 10px; border-bottom: 1px solid var(--surface); text-align: right; white-space: nowrap; }
+.ttr-rank thead th { border-bottom: 1px solid var(--ink); font-size: 10.5px; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.ttr-rank tbody th { text-align: left; font-weight: 400; color: var(--ink); }
+.ttr-rank .is-bar { width: 34%; text-align: left; }
+.ttr-bar-cell { display: grid; grid-template-columns: 1fr 72px; align-items: center; gap: 10px; }
+.ttr-bar-cell span:last-child { text-align: right; }
+.ttr-bar { display: block; height: 8px; background: var(--surface); }
+.ttr-bar i { display: block; height: 100%; background: var(--ink); }
+.ttr-rank tbody tr:first-child .ttr-bar i { background: #9b4a3f; }
+.ttr-rank .is-muted { color: var(--text-muted); }
+.ttr-nosla { font-size: 11px; color: var(--text-muted); }
+
+/* Monthly */
+.ttr-toggle { display: inline-flex; margin-bottom: 10px; border: 1px solid var(--line); }
+.ttr-toggle button { padding: 5px 12px; border: 0; background: transparent; font: inherit; font-size: 12px; color: var(--text-muted); cursor: pointer; }
+.ttr-toggle button + button { border-left: 1px solid var(--line); }
+.ttr-toggle button.is-on { background: var(--ink); color: var(--paper); }
+
+.ttr-warn { margin-bottom: 18px; padding: 10px 14px; border: 1px solid #e3c98a; background: #fbf5e6; font-size: 12.5px; line-height: 1.5; color: #7a5c0f; }
+.ttr-error { padding: 14px 16px; border: 1px solid #c99a92; background: #f6ebe9; font-size: 13px; color: #9b4a3f; }
+.ttr-loading { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted); }
+.ttr-spin { animation: ttr-spin 1s linear infinite; }
+@keyframes ttr-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 1200px) {
+  .ttr-quad { grid-template-columns: 1fr; }
+  .ttr-kpis { grid-template-columns: repeat(3, auto); row-gap: 16px; }
+  .ttr-kpis > div:nth-child(4) { padding-left: 0; border-left: 0; }
+}

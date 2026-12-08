@@ -1,0 +1,74 @@
+# Snowflake targets for the Chopard Customer Care app.
+#
+# Each [targets.<name>] is a Snowflake connection from ~/.snowflake/config.toml (credentials stay
+# there, never here). Only connections matching `allowed_connections` may be used.
+# The active target is chosen in the app (Settings) and stored in backend/.active_target.
+#
+# Differences between environments are expressed as parameters:
+#   role, warehouse, database   session context
+#   create_schemas              schemas the build may create (empty if the role cannot create schemas)
+#   allow_build                 whether the silver/gold CTAS build may write to this target
+#   gold_model                  "star" = full star schema (facts + dimensions); "fact_only" = only {{gld}}FCT_CASE,
+#                               with a text `status` column instead of status_key (Overview KPI only)
+#   [layers]                    prefix placed before every silver / gold object name; either a
+#                               schema ("GLD.") or a schema plus table prefix ("AI_CUSTOMER_SERVICE.GLD_")
+#   [sources]                   where each source table lives, relative to the database
+
+allowed_connections = ["chopard*"]
+default = "chopard-demo"
+
+[targets.chopard-demo]
+label = "Chopard demo (synthetic)"
+description = "Snowflake demo account loaded with the synthetic universe. Medallion schemas BRZ / SLV / GLD / REF."
+role = "SYSADMIN"
+warehouse = "COMPUTE_WH"
+database = "CHOPARD_CS_DEV"
+create_schemas = ["SLV", "GLD"]
+allow_build = true
+gold_model = "star"
+
+[targets.chopard-demo.layers]
+slv = "SLV."
+gld = "GLD."
+
+[targets.chopard-demo.sources]
+case = 'BRZ."CASE"'
+user = 'BRZ."USER"'
+country = "REF.COUNTRY"
+boutique = "REF.BOUTIQUE"
+product_master = "REF.PRODUCT_MASTER"
+product_sku = "BRZ.PRODUCT_SKU"
+price = "BRZ.PRICE"
+price_history = "BRZ.PRICE_HISTORY"
+contact = 'BRZ."CONTACT"'
+email_message = "BRZ.EMAIL_MESSAGE"
+messaging_entry = "BRZ.MESSAGING_ENTRY"
+email_template = "BRZ.EMAIL_TEMPLATE"
+
+[targets.chopard-cust]
+label = "Chopard DEV (customer account)"
+description = "Chopard's own account, DEV_DB. The project role can only create tables in the single AI_CUSTOMER_SERVICE schema, so layers are table prefixes. Only CASE and a hand-built GLD_FCT_CASE exist today, so only the Overview time-to-resolution KPI is available; owner and reference tables are needed for the full star schema."
+role = "DEV_SFL_SC_AICUSTOMERSERVICE_AUDIENCE_DATAENGINEER_AD"
+warehouse = "DEV_WH"
+database = "DEV_DB"
+create_schemas = []
+allow_build = false   # customer account: enable only once agreed with Chopard
+gold_model = "fact_only"   # GLD_FCT_CASE built by hand from CASE; no dimensions yet
+# Product Information workbench: built by sql/run_customer_support.py from sql/customer/ (its own
+# allow-listed objects only; allow_build above still blocks the full pipeline).
+support_model = "customer_pi"
+
+[targets.chopard-cust.layers]
+slv = "AI_CUSTOMER_SERVICE.SLV_"
+gld = "AI_CUSTOMER_SERVICE.GLD_"
+
+[targets.chopard-cust.sources]
+case = 'AI_CUSTOMER_SERVICE."CASE"'
+user = 'AI_CUSTOMER_SERVICE."USER"'                 # not present yet
+country = "AI_CUSTOMER_SERVICE.REF_COUNTRY"          # not present yet
+boutique = "AI_CUSTOMER_SERVICE.REF_BOUTIQUE"        # not present yet
+product_master = "AI_CUSTOMER_SERVICE.REF_PRODUCT_MASTER"  # not present yet
+product_sku = "AI_CUSTOMER_SERVICE.PRODUCT_SKU"
+price = "AI_CUSTOMER_SERVICE.PRICE"
+price_history = "AI_CUSTOMER_SERVICE.PRICE_HISTORY"
+pi_cases = "AI_CUSTOMER_SERVICE.EXPLORE_PI_SUBCATEGORIES"   # PI cases with AI subcategory labels (built by the team)

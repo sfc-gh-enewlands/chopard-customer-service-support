@@ -1,0 +1,21 @@
+.pf-tabs { margin: 0 0 12px; flex-wrap: wrap; }
+
+.pf-delta { color: var(--text-muted); }
+.pf-delta.is-better { color: #2f6b3a; }
+.pf-delta.is-worse { color: #8a6a14; }
+
+.pf-count {
+  margin-left: 6px;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pf-foot {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.pf-foot a { color: var(--ink); }

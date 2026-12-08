@@ -1,0 +1,6 @@
+[project]
+name = "chopard-universe-generator"
+version = "0.1.0"
+description = "Synthetic Chopard customer care universe (Salesforce-shaped cases, conversations, reference data, ground truth)"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "pandas>=2.1", "pyarrow>=15"]

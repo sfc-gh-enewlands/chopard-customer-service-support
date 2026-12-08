@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Customer Care app: active Snowflake target (local choice)
+case-exploration/backend/.active_target

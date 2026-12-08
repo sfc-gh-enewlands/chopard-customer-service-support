@@ -1,0 +1,62 @@
+-- Load the synthetic universe into Snowflake (medallion BRZ layer + reference + ground truth).
+-- Run via load.sh:   snow sql -c chopard-demo -f sql/load.sql -D db=CHOPARD_CS_DEV
+-- Parquet files are first PUT to @<% db %>.BRZ.UNIVERSE_STAGE by load.sh.
+CREATE DATABASE IF NOT EXISTS <% db %>;
+CREATE SCHEMA IF NOT EXISTS <% db %>.BRZ;
+CREATE SCHEMA IF NOT EXISTS <% db %>.SLV;
+CREATE SCHEMA IF NOT EXISTS <% db %>.GLD;
+CREATE SCHEMA IF NOT EXISTS <% db %>.REF;
+CREATE SCHEMA IF NOT EXISTS <% db %>.GROUND_TRUTH;
+CREATE FILE FORMAT IF NOT EXISTS <% db %>.BRZ.PARQUET_FF TYPE = PARQUET;
+CREATE STAGE IF NOT EXISTS <% db %>.BRZ.UNIVERSE_STAGE FILE_FORMAT = <% db %>.BRZ.PARQUET_FF;
+
+-- CASE keeps the exact Salesforce export DDL (all VARCHAR) from datashape-context/README.md section 6.
+CREATE OR REPLACE TABLE <% db %>.BRZ."CASE" (
+  "Subject" VARCHAR(255), "Description" VARCHAR(32000), "Boutique_for_Appointment__c" VARCHAR(255), "CaseNumber" VARCHAR(255),
+  "OwnerId" VARCHAR(255), "Boutique_Name__c" VARCHAR(255), "PreferredLanguage__c" VARCHAR(255), "Subsidiary__c" VARCHAR(255),
+  "ContactId" VARCHAR(255), "AccountId" VARCHAR(255), "Account_Address__c" VARCHAR(255), "Case_Country__c" VARCHAR(255),
+  "Type" VARCHAR(255), "Origin" VARCHAR(255), "Status" VARCHAR(255), "First_Update_On__c" VARCHAR(255), "CreatedDate" VARCHAR(255),
+  "ClosedDate" VARCHAR(255), "Age__c" VARCHAR(255), "Pending_Customer_days__c" VARCHAR(255), "Item_Serial_Number__c" VARCHAR(255),
+  "ContactEmail" VARCHAR(255), "Product_Reference__c" VARCHAR(255)
+);
+COPY INTO <% db %>.BRZ."CASE" FROM @<% db %>.BRZ.UNIVERSE_STAGE/bronze/CASE.parquet MATCH_BY_COLUMN_NAME = CASE_SENSITIVE;
+
+-- ERP product and price extracts: exact DDL from Chopard (DEV_DB.AI_CUSTOMER_SERVICE).
+CREATE OR REPLACE TABLE <% db %>.BRZ.PRODUCT_SKU (
+  PRODUCT_SKU_ID VARCHAR(40), INVENTORY_ITEM_STATUS_CODE VARCHAR(10), PRODUCT_EXCLUSIVITY VARCHAR(16777216),
+  PRODUCT_LIFECYCLE_STATUS VARCHAR(16777216), PRODUCT_LIFECYCLE_STATUS_NAME VARCHAR(16777216), PRODUCT_LIFECYCLE_STATUS_CODE VARCHAR(16777216),
+  DATE_OF_FIRST_PRODUCTION DATE, PRODUCT_MODEL_ID VARCHAR(255), PRODUCT_IMAGE_URL VARCHAR(167), HJ_TYPE VARCHAR(16777216)
+);
+CREATE OR REPLACE TABLE <% db %>.BRZ.PRICE (
+  PRICE_ID NUMBER(18,0), PRODUCT_SKU_ID VARCHAR(40), CURRENCY_ISO_3 VARCHAR(15), PRICE NUMBER(38,0), PRICE_TYPE VARCHAR(15)
+);
+CREATE OR REPLACE TABLE <% db %>.BRZ.PRICE_HISTORY (
+  PRICE_ID NUMBER(18,0), PRODUCT_SKU_ID VARCHAR(40), CURRENCY_ISO_3 VARCHAR(20), PRICE NUMBER(38,0), PRICE_TYPE VARCHAR(15),
+  START_DATE DATE, END_DATE DATE, IS_CURRENT BOOLEAN
+);
+COPY INTO <% db %>.BRZ.PRODUCT_SKU FROM @<% db %>.BRZ.UNIVERSE_STAGE/bronze/PRODUCT_SKU.parquet MATCH_BY_COLUMN_NAME = CASE_SENSITIVE;
+COPY INTO <% db %>.BRZ.PRICE FROM @<% db %>.BRZ.UNIVERSE_STAGE/bronze/PRICE.parquet MATCH_BY_COLUMN_NAME = CASE_SENSITIVE;
+COPY INTO <% db %>.BRZ.PRICE_HISTORY FROM @<% db %>.BRZ.UNIVERSE_STAGE/bronze/PRICE_HISTORY.parquet MATCH_BY_COLUMN_NAME = CASE_SENSITIVE;
+
+-- Remaining tables: schema inferred from the Parquet files.
+EXECUTE IMMEDIATE $$
+DECLARE
+  t STRING;
+  tables ARRAY := ARRAY_CONSTRUCT(
+    'bronze/EMAIL_MESSAGE:BRZ', 'bronze/MESSAGING_ENTRY:BRZ', 'bronze/CASE_COMMENT:BRZ', 'bronze/CASE_HISTORY:BRZ', 'bronze/EMAIL_TEMPLATE:BRZ',
+    'bronze/USER:BRZ', 'bronze/ACCOUNT:BRZ', 'bronze/CONTACT:BRZ',
+    'reference/PRODUCT_MASTER:REF', 'reference/PRICE_LIST:REF', 'reference/STOCK_BY_BOUTIQUE:REF', 'reference/ASSET_LIBRARY:REF',
+    'reference/BELONGINGS:REF', 'reference/BOUTIQUE:REF', 'reference/SUBSIDIARY:REF', 'reference/COUNTRY:REF',
+    'ground_truth/CASE_GROUND_TRUTH:GROUND_TRUTH', 'ground_truth/OWNER_PROFILE:GROUND_TRUTH');
+BEGIN
+  FOR i IN 0 TO ARRAY_SIZE(tables) - 1 DO
+    t := tables[i];
+    LET path STRING := SPLIT_PART(t, ':', 1);
+    LET sch STRING := SPLIT_PART(t, ':', 2);
+    LET name STRING := SPLIT_PART(path, '/', 2);
+    EXECUTE IMMEDIATE 'CREATE OR REPLACE TABLE <% db %>.' || sch || '."' || name || '" USING TEMPLATE (SELECT ARRAY_AGG(OBJECT_CONSTRUCT(*)) FROM TABLE(INFER_SCHEMA(LOCATION => ''@<% db %>.BRZ.UNIVERSE_STAGE/' || path || '.parquet'', FILE_FORMAT => ''<% db %>.BRZ.PARQUET_FF'')))';
+    EXECUTE IMMEDIATE 'COPY INTO <% db %>.' || sch || '."' || name || '" FROM @<% db %>.BRZ.UNIVERSE_STAGE/' || path || '.parquet MATCH_BY_COLUMN_NAME = CASE_SENSITIVE';
+  END FOR;
+  RETURN 'loaded';
+END;
+$$;

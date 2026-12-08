@@ -1,0 +1,57 @@
+[
+ {
+  "language": "ar",
+  "template_id": "00XTE00000EQZTm2AP",
+  "body": "عزيزي/عزيزتي {{Contact.Name}}،\n\nشكراً لتواصلكم مع شوبارد. سعر {{Product.Name}} حالياً هو {{Price}}.\n\nلا تترددوا في التواصل معنا لأي استفسار.\n\nخدمة عملاء شوبارد"
+ },
+ {
+  "language": "de",
+  "template_id": "00XTE00000EQZRt2AP",
+  "body": "Sehr geehrte/r {{Contact.Name}},\n\nVielen Dank für Ihre Nachricht an Chopard. Das Modell {{Product.Name}} kostet derzeit {{Price}}.\n\nFür weitere Fragen stehen wir Ihnen gerne zur Verfügung.\n\nMit freundlichen Grüßen\nChopard Kundenservice"
+ },
+ {
+  "language": "en",
+  "template_id": "00XTE00000EQZQ02AP",
+  "body": "Dear {{Contact.Name}},\n\nThank you for contacting Chopard. The {{Product.Name}} is currently priced at {{Price}}.\n\nPlease do not hesitate to contact us should you need any further assistance.\n\nKind regards,\nChopard Client Care"
+ },
+ {
+  "language": "es",
+  "template_id": "00XTE00000EQZSl2AP",
+  "body": "Estimado/a {{Contact.Name}}:\n\nGracias por contactar con Chopard. El modelo {{Product.Name}} tiene un precio actual de {{Price}}.\n\nQuedamos a su disposición.\n\nUn cordial saludo,\nChopard Client Care"
+ },
+ {
+  "language": "fr",
+  "template_id": "00XTE00000EQZR22AP",
+  "body": "Chère Madame, cher Monsieur {{Contact.LastName}},\n\nNous vous remercions d'avoir contacté Chopard. Le modèle {{Product.Name}} est actuellement proposé au prix de {{Price}}.\n\nNous restons à votre disposition.\n\nBien cordialement,\nService Clients Chopard"
+ },
+ {
+  "language": "it",
+  "template_id": "00XTE00000EQZSH2A5",
+  "body": "Gentile {{Contact.Name}},\n\nLa ringraziamo per aver contattato Chopard. Il modello {{Product.Name}} ha un prezzo attuale di {{Price}}.\n\nRestiamo a sua disposizione.\n\nCordiali saluti,\nChopard Client Care"
+ },
+ {
+  "language": "ja",
+  "template_id": "00XTE00000EQZSs2AP",
+  "body": "{{Contact.LastName}}様\n\nこの度はショパールにお問い合わせいただき、誠にありがとうございます。 {{Product.Name}}の現在の価格は{{Price}}でございます。\n\nご不明な点がございましたら、お気軽にお問い合わせください。\n\nショパール カスタマーケア"
+ },
+ {
+  "language": "ko",
+  "template_id": "00XTE00000EQZTa2AP",
+  "body": "{{Contact.LastName}} 고객님께,\n\n쇼파드에 문의해 주셔서 감사합니다. {{Product.Name}}의 현재 가격은 {{Price}}입니다.\n\n추가 문의 사항이 있으시면 언제든지 연락 주십시오.\n\n쇼파드 고객 서비스"
+ },
+ {
+  "language": "ru",
+  "template_id": "00XTE00000EQZUL2A5",
+  "body": "Уважаемый(ая) {{Contact.Name}},\n\nБлагодарим вас за обращение в Chopard. Стоимость модели {{Product.Name}} составляет {{Price}}.\n\nБудем рады помочь вам и в дальнейшем.\n\nС уважением,\nChopard Client Care"
+ },
+ {
+  "language": "zh_CN",
+  "template_id": "00XTE00000EQZTG2A5",
+  "body": "尊敬的{{Contact.LastName}}先生/女士：\n\n感谢您联系萧邦。 {{Product.Name}}目前的售价为{{Price}}。\n\n如有任何问题，欢迎随时联系我们。\n\n萧邦客户服务"
+ },
+ {
+  "language": "zh_TW",
+  "template_id": "00XTE00000EQZTW2A5",
+  "body": "親愛的{{Contact.LastName}}先生/小姐：\n\n感謝您聯繫蕭邦。 {{Product.Name}}目前售價為{{Price}}。\n\n如有任何問題，歡迎隨時與我們聯繫。\n\n蕭邦客戶服務"
+ }
+]

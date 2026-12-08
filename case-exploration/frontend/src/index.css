@@ -1,0 +1,57 @@
+/*
+ * Chopard brand tokens, taken from chopard.com global.css.
+ * Helvetica Chopard / Walbaum / Engravers are proprietary; free fallbacks are used.
+ */
+:root {
+  --ink: #010307;
+  --paper: #fefefe;
+  --surface: #f2f2f3;
+  --line: #d7d8d9;
+  --line-strong: #bcbdbf;
+  --text: #36383c;
+  --text-muted: #6c6d70;
+  --text-subtle: #a2a3a4;
+  --gold: #e3b339;
+  --gold-soft: rgba(227, 179, 57, 0.14);
+  --success: #008827;
+
+  --sidebar-bg: var(--ink);
+  --sidebar-border: rgba(254, 254, 254, 0.08);
+  --sidebar-text: #bcbdbf;
+  --sidebar-text-strong: #fefefe;
+  --sidebar-text-muted: #6c6d70;
+  --sidebar-hover: rgba(254, 254, 254, 0.05);
+  --sidebar-active: rgba(254, 254, 254, 0.09);
+  --sidebar-width: 264px;
+  --sidebar-width-collapsed: 64px;
+
+  --font-sans: 'Helvetica Chopard', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-serif: Walbaum, 'Bodoni Moda', Didot, 'Bodoni 72', Georgia, serif;
+  --font-caps: Engravers, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.app-main {
+  flex: 1;
+  min-width: 0;
+}
